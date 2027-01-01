@@ -1,0 +1,4 @@
+demo_id,full_name,department_code,graduation_year,company,designation,expertise,availability,mentee_capacity
+ALU-DEMO-0001,Riya Mentor,AIML,2021,Example Labs,ML Engineer,"Python;NLP;MLOps","Weekends",4
+ALU-DEMO-0002,Dev Sample,CSE,2020,Demo Systems,Cloud Architect,"Cloud;Security;DevOps","Evenings",5
+ALU-DEMO-0003,Leena Fictional,IT,2022,Sample Studio,Frontend Lead,"React;JavaScript;UX","Weekends",4
