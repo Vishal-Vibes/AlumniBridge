@@ -8,7 +8,7 @@ ALLOWED_ROLES={"student","alumni"}
 @auth_bp.post("/register")
 def register():
     data=request.get_json(silent=True) or {}
-    name,email,password=(data.get(k,"").strip() for k in ("full_name","email","password"))
+    name=(data.get("full_name") or "").strip(); email=(data.get("email") or "").strip(); password=data.get("password") or ""
     role=data.get("role","student")
     if not name or not email or len(password)<8:
         return jsonify({"error":{"code":"VALIDATION_ERROR","message":"Name, email and password of at least 8 characters are required."}}),400
