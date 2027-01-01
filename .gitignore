@@ -17,3 +17,16 @@ dist/
 Thumbs.db
 uploads/*
 !uploads/.gitkeep
+
+# Restricted real-world datasets and exports
+data/private/
+data/restricted/
+data/real/
+*.pii.csv
+*.restricted.csv
+*.student-register.*
+*.alumni-register.*
+*.sql
+*.dump
+*.backup
+*.bak

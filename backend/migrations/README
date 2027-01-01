@@ -1,0 +1,3 @@
+# Database migrations
+
+Initialize Alembic once with Flask-Migrate if migrations/ is not already initialized. The baseline migration in versions/ must be reviewed against the live models before applying to any database. Never apply to production without backup and approval.

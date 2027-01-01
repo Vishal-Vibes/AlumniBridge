@@ -12,6 +12,8 @@ def create_app(config_object=Config):
     jwt.init_app(app)
     from .core.routes import core_bp
     from .modules.home_auth.routes import auth_bp
+    from .modules.home_auth.models import User  # register identity model with SQLAlchemy metadata
+    from .modules.student_portal.models import Department, StudentRegistryRecord, DataImportAudit
     app.register_blueprint(core_bp, url_prefix="/api/v1")
     app.register_blueprint(auth_bp, url_prefix="/api/v1/auth")
     return app
