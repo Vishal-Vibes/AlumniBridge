@@ -1,13 +1,13 @@
-# Student Portal — backend ownership
+# Student portal backend and restricted roster import
 
-Student profile, skills, interests, academic details and career preferences. Student profile references canonical User.
+This module owns Department and StudentRegistryRecord. The roster is restricted identity data, not an application login or public profile. Login accounts are created separately and linked only after verified onboarding.
 
-## Required implementation
-- Add a module blueprint and register it through the shared application factory after coordinating the route prefix.
-- Add SQLAlchemy models, constraints, relationships and a committed Flask-Migrate migration.
-- Keep request validation, business logic and persistence separated (schemas/validators, services, models).
-- Enforce JWT authentication, role authorization and record ownership server-side.
-- Add API tests with synthetic fixtures; document endpoints, request/response examples and failure cases.
-- Do not create a duplicate User, Role or Department table. Coordinate cross-module foreign keys before migration.
+## Import workflow
+1. Place the authoritative CSV in approved encrypted storage outside the repository.
+2. Use columns `register_number,full_name,department_code`; registration numbers must be text. Reconcile scientific notation against the authoritative custodian.
+3. Provision approved department codes in the departments table before import.
+4. Run dry-run from the backend directory:
+   `python scripts/import_authorized_register.py --source "D:\Restricted\AlumniBridge\students_validated.csv"`
+5. Only after the repository is private, collaborator access reviewed, approval scope documented and migration applied to the approved database, set `ALUMNIBRIDGE_IMPORT_APPROVED=1` and run with `--apply --approval-reference "..." --operator "..." `.
 
-See root `docs/MODULES.md`, `docs/API_CONTRACT.md` and `docs/DATABASE.md`.
+The importer refuses files inside the Git repository, rejects duplicate/malformed rows, refuses conflicting updates, uses a single transaction and stores aggregate audit metadata only. It has not been run against real data.
