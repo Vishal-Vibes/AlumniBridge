@@ -6,7 +6,7 @@ class Department(db.Model):
     __tablename__ = "departments"
     id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid4()))
     code = db.Column(db.String(24), unique=True, nullable=False, index=True)
-    name = db.Column(db.String(120), nullable=False)
+    name = db.Column(db.String(120), unique=True, nullable=False)
     is_active = db.Column(db.Boolean, nullable=False, default=True)
 
 class StudentRegistryRecord(db.Model):
