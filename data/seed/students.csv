@@ -1,0 +1,6 @@
+demo_id,full_name,department_code,study_year,skills,interests,career_goal
+STU-DEMO-0001,Anika Demo,AIML,2,"Python;SQL","NLP;Data Science","ML Engineer"
+STU-DEMO-0002,Kavin Sample,AIML,3,"React;Python","Healthcare AI;Web","Full Stack Developer"
+STU-DEMO-0003,Meera Example,CSE,2,"Java;SQL","Cloud;Security","Cloud Engineer"
+STU-DEMO-0004,Arun Fictional,AIML,4,"Python;Pandas","Computer Vision;Research","AI Researcher"
+STU-DEMO-0005,Nila Test,IT,3,"JavaScript;React","Product;UX","Frontend Engineer"
