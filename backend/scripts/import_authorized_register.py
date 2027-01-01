@@ -4,13 +4,14 @@ Never commit source CSVs. Dry-run is default. --apply additionally requires
 ALUMNIBRIDGE_IMPORT_APPROVED=1, an approval reference, and an operator identity.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, os, sys
+import argparse, csv, hashlib, os, re, sys
 from pathlib import Path
 from app import create_app
 from app.core.extensions import db
 from app.modules.student_portal.models import Department, StudentRegistryRecord, DataImportAudit
 
 REQUIRED = {"register_number", "full_name", "department_code"}
+SCIENTIFIC_NOTATION = re.compile(r"^[+-]?\\d+(?:\\.\\d+)?[eE][+-]?\\d+$")
 
 def load_rows(path: Path):
     rows, seen = [], set()
@@ -23,7 +24,7 @@ def load_rows(path: Path):
             reg = row["register_number"]
             if not reg or not row["full_name"] or not row["department_code"]:
                 raise ValueError(f"Row {line}: required field missing.")
-            if "e+" in reg.lower() or "e-" in reg.lower():
+            if SCIENTIFIC_NOTATION.fullmatch(reg):
                 raise ValueError(f"Row {line}: scientific notation identifier; reconcile with source.")
             if reg in seen:
                 raise ValueError(f"Row {line}: duplicate register number.")
