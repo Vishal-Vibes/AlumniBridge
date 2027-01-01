@@ -54,17 +54,30 @@ Use versioned routes (for example, `/api/v1/...`). Do not duplicate another modu
 - Use migrations; do not rely on manual production schema edits.
 - Seed only fabricated records.
 
-## 6. Design system
-Provisional palette pending the reference video and final palette from the project coordinator:
-- Primary burgundy: `#981818`
-- Dark burgundy: `#881818`
-- Main background: `#F8F8F8`
-- Warm background: `#F8F8E8`
-- Light red surface: `#F8E8E8`
-- Main text: `#080808`
-- Accent: muted gold/yellow (exact token TBD)
+## 6. Design system — TCE Connect light-theme reference
+The supplied palette image is the source of truth for the current design tokens:
+- Primary maroon: `#931F1F`
+- Gold accent: `#FFBF00`
+- Off-white page background: `#FAFAFA`
+- White cards and elevated surfaces: `#FFFFFF`
+- Dark maroon foreground text: `#391313`
+- Light maroon secondary surface: `#F6EBEB`
 
-Do not treat these provisional values as final until the supplied reference is reviewed. Use semantic tokens rather than hard-coded colors. Keep typography hierarchy consistent: page title, section title, card title, body, helper text and metadata. Ensure readable contrast, responsive spacing, keyboard focus and mobile layouts.
+The supplied TCE Connect video demonstrates the intended light-theme treatment:
+- white top navigation with restrained maroon branding and primary actions;
+- off-white page canvas with white cards and subtle borders/shadows;
+- maroon primary buttons and important actions;
+- gold used sparingly for highlights, badges and secondary emphasis;
+- dark-maroon headings/body text and light-maroon supporting surfaces;
+- rounded cards, clear spacing, compact metadata and responsive layouts;
+- dashboard summaries, event cards, profile areas and forms should share the same visual language.
+
+Implementation rules:
+- Use semantic variables from `shared/design-system/tokens.css`; avoid hard-coded palette values in components.
+- Use gold for emphasis rather than large blocks of body text; verify text contrast on gold before using it as a text background.
+- Keep keyboard focus visible, form labels explicit, and interactive states distinguishable without relying on color alone.
+- Preserve responsive behavior and readable contrast across mobile and desktop.
+- Treat the video as a visual reference, not as permission to copy its source code or assets.
 
 ## 7. Pull request checklist
 - [ ] Only files within the assigned module or approved shared area changed.
