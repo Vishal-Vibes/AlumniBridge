@@ -11,7 +11,7 @@ from app.core.extensions import db
 from app.modules.student_portal.models import Department, StudentRegistryRecord, DataImportAudit
 
 REQUIRED = {"register_number", "full_name", "department_code"}
-SCIENTIFIC_NOTATION = re.compile(r"^[+-]?\\d+(?:\\.\\d+)?[eE][+-]?\\d+$")
+SCIENTIFIC_NOTATION = re.compile(r"^[+-]?\d+(?:\.\d+)?[eE][+-]?\d+$")
 
 def load_rows(path: Path):
     rows, seen = [], set()
