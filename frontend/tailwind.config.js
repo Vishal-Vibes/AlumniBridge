@@ -1,1 +1,28 @@
-export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{colors:{brand:{DEFAULT:'#981818',dark:'#881818',soft:'#F8E8E8'},warm:'#F8F8E8'},fontFamily:{sans:['DM Sans','ui-sans-serif','system-ui','sans-serif']}}},plugins:[]};
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          DEFAULT: 'var(--color-brand-primary)',
+          dark: 'var(--color-brand-dark)',
+          soft: 'var(--color-surface-soft)',
+        },
+        accent: 'var(--color-accent-gold)',
+        canvas: 'var(--color-background)',
+        surface: 'var(--color-surface)',
+      },
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        card: 'var(--radius-card)',
+        control: 'var(--radius-control)',
+      },
+      boxShadow: {
+        card: 'var(--shadow-card)',
+      },
+    },
+  },
+  plugins: [],
+};
